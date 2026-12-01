@@ -59,3 +59,16 @@ embedded = false
 url = "/api/proxy"
 subpath = "blog-analytics"
 prefix = "apps"
+
+# Declares external hosts used on the online store (required from Dec 1, 2026 for
+# apps with an app embed, app proxy, or write_themes). The app proxy URL itself is
+# not listed: the store serves it from its own domain.
+[network_access]
+# Storefront tracker (tracker.js) calls /track/resolve and /track/event, and the
+# view.gif pixel in article bodies loads from the app host.
+# Google Fonts is loaded by the generated article HTML (EditorContentCompiler.js).
+allowed_sources = [
+  "https://smartblog.boxtasks.com",
+  "https://fonts.googleapis.com",
+  "https://fonts.gstatic.com",
+]
